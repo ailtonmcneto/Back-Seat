@@ -431,7 +431,7 @@ MonoBehaviour:
   buttons: {fileID: 180575017}
   fade: {fileID: 1833840643}
   fadeDuration: 0.8
-  gameSceneName: Main
+  gameSceneName: Intro
   controlsPanel: {fileID: 499845980}
 --- !u!1 &887689707
 GameObject:
