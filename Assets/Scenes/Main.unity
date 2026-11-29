@@ -9456,15 +9456,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+    x: 0.14089777
+    y: 0.044880785
+    width: 0.7182045
+    height: 0.9088359
   near clip plane: 0.1
   far clip plane: 5000
   field of view: 40
   orthographic: 1
-  orthographic size: 1.575
+  orthographic size: 6.75
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -9489,7 +9489,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.5431902, y: 0, z: -14510}
+  m_LocalPosition: {x: 12, y: 2.75, z: -17150}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10281,7 +10281,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollowTarget
   target: {fileID: 1349620930}
   gameCamera: {fileID: 519420031}
-  lookAheadDistance: 1
+  lookAheadDistance: 3
 --- !u!1 &1391574514
 GameObject:
   m_ObjectHideFlags: 0
