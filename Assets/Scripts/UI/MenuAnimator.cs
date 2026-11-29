@@ -16,6 +16,7 @@ public class MenuAnimator : MonoBehaviour
     [SerializeField] private Image fade;                          // imagem preta que cobre a tela no fim
     [SerializeField] private float fadeDuration = 0.8f;           // segundos para escurecer
     [SerializeField] private string gameSceneName = "Main";       // cena do jogo
+    [SerializeField] private GameObject controlsPanel;            // painel de comandos (começa escondido)
 
     private bool starting;    // já clicou em Jogar (evita clicar duas vezes)
 
@@ -38,6 +39,20 @@ public class MenuAnimator : MonoBehaviour
             area.y += rainSpeed.y * Time.deltaTime;
             rain.uvRect = area;
         }
+    }
+
+    // Ligado no OnClick do botão Comandos: mostra o painel e esconde os botões
+    public void ShowControls()
+    {
+        if (controlsPanel != null) controlsPanel.SetActive(true);
+        if (buttons != null) buttons.SetActive(false);
+    }
+
+    // Ligado no OnClick do botão Voltar do painel
+    public void HideControls()
+    {
+        if (controlsPanel != null) controlsPanel.SetActive(false);
+        if (buttons != null) buttons.SetActive(true);
     }
 
     // Ligado no OnClick do botão Jogar

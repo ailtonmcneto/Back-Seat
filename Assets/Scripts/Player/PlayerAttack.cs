@@ -20,6 +20,11 @@ public class PlayerAttack : MonoBehaviour
     // O valor inicial é o do punho (provisório). Ao pegar uma arma, EquipWeapon troca este valor.
     [SerializeField] private float attackCooldown = 0.5f;
 
+    // Opcional: o desenho do jogador e o desenho dele segurando a arma.
+    // Ao pegar uma arma, EquipWeapon troca o desenho pelo armado.
+    [SerializeField] private SpriteRenderer visualRenderer;
+    [SerializeField] private Sprite armedSprite;
+
     // Verdadeiro quando o jogador pegou uma arma do chão (falso = punho).
     // Qualquer script pode ler; só este script pode mudar (private set).
     public bool HasWeapon { get; private set; } = false;
@@ -80,6 +85,12 @@ public class PlayerAttack : MonoBehaviour
         attackAngle = newAngle;
         attackCooldown = newCooldown;
         HasWeapon = true;
+
+        // Mostra o jogador segurando a arma
+        if (visualRenderer != null && armedSprite != null)
+        {
+            visualRenderer.sprite = armedSprite;
+        }
     }
 
     // Dá um golpe: acontece inteiro neste frame, sem duração

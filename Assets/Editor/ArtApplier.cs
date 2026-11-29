@@ -17,6 +17,9 @@ public static class ArtApplier
         {
             ConfigureSprite(SpriteFolder + n + ".png");
         }
+        // Desenhos com bastão: 24 x 16, o corpo fica nos 16 px da esquerda (pivô no centro do corpo)
+        ConfigureSprite(SpriteFolder + "player_bat.png", new Vector2(8f / 24f, 0.5f));
+        ConfigureSprite(SpriteFolder + "enemy_bat.png", new Vector2(8f / 24f, 0.5f));
 
         // 2) Player: desenho vivo, corpo e sem a marca de frente (o desenho já mostra a frente)
         EditPrefab("Assets/Prefabs/Player/Player.prefab", root =>
@@ -24,12 +27,23 @@ public static class ArtApplier
             SetSprite(root, "Visual", "player", 0, Vector3.one);
             SetSprite(root, "DeadVisual", "player_dead", -3, Vector3.one);
             SetActive(root, "FrontMark", false);
+            Transform visual = FindChild(root, "Visual");
+            Component attack = root.GetComponent("PlayerAttack");
+            if (visual != null && attack != null)
+            {
+                SerializedObject so = new SerializedObject(attack);
+                SerializedProperty r = so.FindProperty("visualRenderer");
+                SerializedProperty s = so.FindProperty("armedSprite");
+                if (r != null) r.objectReferenceValue = visual.GetComponent<SpriteRenderer>();
+                if (s != null) s.objectReferenceValue = LoadSprite("player_bat");
+                so.ApplyModifiedProperties();
+            }
         });
 
         // 3) Enemy: idem; a interrogação continua como está
         EditPrefab("Assets/Prefabs/Enemy/Enemy.prefab", root =>
         {
-            SetSprite(root, "Visual", "enemy", 0, Vector3.one);
+            SetSprite(root, "Visual", "enemy_bat", 0, Vector3.one);
             SetSprite(root, "DeadVisual", "enemy_dead", -3, Vector3.one);
             SetActive(root, "Nose", false);
         });
@@ -54,6 +68,11 @@ public static class ArtApplier
 
     static void ConfigureSprite(string path)
     {
+        ConfigureSprite(path, new Vector2(0.5f, 0.5f));
+    }
+
+    static void ConfigureSprite(string path, Vector2 pivot)
+    {
         TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
         if (importer == null)
         {
@@ -67,6 +86,11 @@ public static class ArtApplier
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.alphaIsTransparency = true;
         importer.mipmapEnabled = false;
+        TextureImporterSettings settings = new TextureImporterSettings();
+        importer.ReadTextureSettings(settings);
+        settings.spriteAlignment = (int)SpriteAlignment.Custom;
+        settings.spritePivot = pivot;
+        importer.SetTextureSettings(settings);
         importer.SaveAndReimport();
     }
 

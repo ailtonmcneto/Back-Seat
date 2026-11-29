@@ -340,6 +340,8 @@ MonoBehaviour:
   attackRange: 1
   attackAngle: 90
   attackCooldown: 0.5
+  visualRenderer: {fileID: 4743297882856765496}
+  armedSprite: {fileID: 21300000, guid: 28b8f1f8d5123ad4fa657a1ad7895315, type: 3}
 --- !u!114 &6732529826845128776
 MonoBehaviour:
   m_ObjectHideFlags: 0
