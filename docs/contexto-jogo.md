@@ -1,7 +1,7 @@
 # Contexto — BACKSEAT (Projeto Extensionista)
 
 > Anexe este arquivo no início de uma nova conversa para retomar o projeto de onde paramos.
-> Última atualização: 24/11/2026 — **Unity + C#. Na main: setup, movimento, mira, README, ataque com punho, morte do jogador e arma no chão (bastão). Câmera do Arthur no PR #4 (rascunho). Inimigo do Lipe com patrulha e morte na main (PR #8); visão em andamento. Foco total no MVP (seção 3).**
+> Última atualização: 29/11/2026 — **Unity + C#. MVP da fase 1 jogável de ponta a ponta: menu animado com Comandos, sala 1.1 ambientada como bar dos anos 30, inimigos do Lipe (visão, alerta, ataque, interrogação), GameManager (morte/R, sala limpa abre a porta, carro, tela de fim animada) e build Windows. O Ailton assumiu as tarefas do Arthur em 29/11. Próxima tarefa: cutscene de abertura (seção 19). Ailton disse em 29/11 que precisa entregar em 30/11.**
 >
 > **Como ler este arquivo:** toda seção separa **MVP** (o que será feito até 04/12) de **Pós-MVP** (desenho do GDD que só entra se sobrar tempo depois do MVP pronto). Na dúvida, vale o MVP.
 
@@ -15,13 +15,16 @@
 - **GDD:** entregue e avaliado pelo professor; aguardando nota. O GDD avaliado cita LibGDX; a troca de engine precisa ser avisada ao professor.
 - **Experiência:** nenhuma com jogos, Unity ou C#.
 - **Tempo:** o teto de 3h/semana por pessoa caiu em 16/11; o Ailton trabalha mais que isso, sem número fixo. O estudo de Java (Portão 0) continua fora deste projeto.
-- **Estado em 24/11:**
-  - **Setup do projeto concluído (Ailton, 09/11):** Unity **6000.5.9f1**, 2D URP, `.gitignore` do Unity, tag `Enemy`, camadas `Walls` (6) e `Weapon` (7), cenas `Main`, `Test_Ailton`, `Test_Arthur`, `Test_Lipe`, pastas `Scripts/{Contracts,Player,Enemy,Game,UI}` com `README.md`, `Contracts.cs`, `AGENTS.md`, `CLAUDE.md`, modelo de PR e `docs/contexto-jogo.md` na `main`.
-  - **Na `main` (Ailton):** movimento (PR #1, 09/11), mira no mouse (PR #2, 11/11), README (PR #3, 11/11), **ataque com punho (PR #5, 23/11)**, **morte do jogador (PR #6, 23/11)** e **arma no chão com bastão, pegando com E (PR #7, 24/11)**, com as peças falsas `TestDummy` e `TestPlayerKiller` em `Scripts/Player/TestOnly/`. Próxima tarefa: prefab do Player (seção 19).
-  - **Câmera (Arthur):** PR #4 aberto como rascunho; Cinemachine 3.1.7 instalado nessa branch. A cena de teste ainda precisa de ajuste (campo Game Camera vazio, Z do alvo) e de teste em Play Mode.
-  - **Inimigo (Lipe):** na `main` desde 24/11: **patrulha entre pontos fixos e morte com um golpe** (`EnemyController`, PR #8), com o aviso `EnemyDied`, testado na `Test_Lipe`. A visão, a detecção e o esquecimento estão na branch `lipe/visao`, ainda sem PR. Faltam interrogação, alerta, ataque e largar a arma ao morrer.
-  - **Marco A (22/11)** passou sem o inimigo na `main`. Pela regra de corte (seção 17), a fase 2 sai; falta formalizar com a equipe.
-  - Cinemachine e TextMeshPro: o Cinemachine já está na branch da câmera; o TextMeshPro o Arthur instala nas telas.
+- **Estado em 29/11:**
+  - **Na `main`:** setup, movimento, mira, punho, morte, bastão com E, prefab do Player (PR #10), câmera do Arthur (PR #4, look-ahead, Pixel Perfect 384×216, confinador), inimigo completo do Lipe (PR #8 e PR #11: patrulha, visão, detecção, esquecimento, alerta da sala, perseguição, ataque, interrogação, corpo, larga o bastão, para no `PlayerDied`, prefab `Enemy`) e a primeira versão jogável da sala 1.1 com menu (merge da `ailton/sala-1-1` em 29/11).
+  - **Na branch `ailton/sala-1-1` depois disso (levar para a `main`):** ambientação de bar, telas novas, botão Comandos, bastão na mão e tela de fim animada.
+  - **Sala 1.1 (`Main`):** montada pelo script de editor `Assets/Editor/Sala11Builder.cs` (planta 36 × 23 com origem em 0,0, rua de 12 × 3 abaixo da porta, 5 inimigos com pontos de patrulha, `ExitBlock`, `CameraBounds` 36 × 27 em (18; 9,5) cobrindo sala e rua). Enemy_5 com patrulha (4,5; 15,5)→(4,5; 9,5). Decorada por `Assets/Editor/BarDecorator.cs`: balcão com garrafas, 6 mesas redondas, caixas, barris, prateleira, banco, garrafas/cacos/poças/cartas no chão, rua de pedra, porta de madeira no `ExitBlock`, carro (`car_topdown`) na rua com `CarTrigger`.
+  - **GameManager e telas (Ailton, no lugar do Arthur):** `Scripts/Game/GameManager.cs` (conta inimigos pela tag, sala limpa desliga o `ExitBlock` e chama `RaiseRoomCleared`, morte mostra a tela após 0,5 s e R recarrega a cena, carro com sala limpa mostra a tela de fim e Enter volta ao menu), `Scripts/Game/CarTrigger.cs`, `Scripts/UI/MainMenu.cs`, `Scripts/UI/MenuAnimator.cs` (chuva, carro arranca, escurece, carrega a `Main`; painel de comandos), `Scripts/UI/RoomClearedEffect.cs` (clarão + faixa que cresce e pulsa), `Scripts/UI/EndScreenAnimator.cs` (chuva, carro sai, frases uma a uma, Enter piscando).
+  - **Cenas no build:** `Menu` (0) e `Main` (1). TextMeshPro Essentials importado (`Assets/TextMesh Pro`).
+  - **Artes (pixel art, 16 px por tile):** `Assets/Art/Titles` (tiles de piso e parede), `Assets/Art/Bar` (móveis, chão decorado, rua, porta; tiles gerados em `Assets/Art/Bar/Tiles`), `Assets/Art/Sprites` (player, player_bat, player_dead, enemy, enemy_bat, enemy_dead, bat, bat_outline, car_topdown), `Assets/Art/UI/Menu` (cenário, chuva, carro de lado, botões Jogar/Comandos/Sair/Voltar com hover), `Assets/Art/UI/Screens` (morte, sala limpa, fim animada, painel de comandos). Corpos já vêm com poça de sangue vermelha.
+  - **Ferramentas de editor (menu Tools > BACKSEAT):** Montar sala 1.1, Colocar inimigos, Aplicar artes, Decorar sala, Montar telas, Montar comandos, Corrigir botões do menu, Montar tela de fim animada.
+  - **Bastão na mão:** inimigos usam `enemy_bat`; o jogador troca para `player_bat` ao pegar o bastão (`PlayerAttack.EquipWeapon`, campos `visualRenderer` e `armedSprite`).
+  - **Fase 2:** saiu (só a sala 1.1 no MVP).
 
 ---
 
@@ -117,9 +120,10 @@ Desenho original do GDD, só se sobrar tempo: 4 fases (bar → docas → cassino
 - **Mira:** o personagem olha para o mouse. Mover e mirar são independentes.
 - **Ataque:** botão esquerdo. Golpe em arco curto à frente, com intervalo mínimo entre ataques. Implementado (`PlayerAttack`): um golpe por clique, instantâneo; punho com alcance 1 tile, arco de 90° e intervalo de 0,5 s (valores provisórios, ajustáveis no Inspector); acerta todos os alvos com `IHittable` no arco; parede bloqueia.
 - **Morte:** um acerto mata. O corpo (arte de morto) fica no chão e o jogo chama a tela de morte (Arthur); o jogador aperta R para reiniciar. Dois golpes no mesmo quadro contam como uma morte só.
-  Implementado (`PlayerDeath`): desliga movimento, mira e ataque, zera a velocidade, tira o corpo da física (`simulated = false`), troca o desenho vivo pelo morto (`DeadVisual`, filho direto do Player) e chama `RaisePlayerDied` uma vez. O jogador morto continua na cena com a tag `Player` e não revive: o respawn precisa recarregar a sala ou criar um Player novo a partir do prefab.
-- **Respawn:** no início da sala atual, com a arma que tinha ao chegar nela.
-- **Pegar arma (implementado, `PlayerPickup` + `WeaponPickup`):** E a até 1 tile pega a arma mais perto; ela some do chão e o `PlayerAttack` passa a usar alcance, arco e intervalo dela (`EquipWeapon`). Só pega com o jogador no punho. Bastão provisório: 1,5 tile, 90°, 0,25 s. O jogador morto não pega (o `PlayerDeath` desliga o `PlayerPickup`). **Pendente:** o respawn volta ao punho; a regra "renasce com a arma que tinha" precisa de acordo com o Arthur (GameManager), talvez com mudança no `Contracts.cs`.
+  Implementado (`PlayerDeath`): desliga movimento, mira e ataque, zera a velocidade, tira o corpo da física (`simulated = false`), troca o desenho vivo pelo morto (`DeadVisual`, filho direto do Player) e chama `RaisePlayerDied` uma vez. O jogador morto continua na cena com a tag `Player` e não revive: o respawn recarrega a sala.
+- **Respawn:** no início da sala atual, com a arma que tinha ao chegar nela. **Decidido em 25/11: o respawn recarrega a sala** (com uma sala só, na prática recarrega a cena `Main`). Assim o jogador volta de punho, que é a arma com que chega na 1.1, e a câmera continua ligada ao Player novo.
+- **Pegar arma (implementado, `PlayerPickup` + `WeaponPickup`):** E a até 1 tile pega a arma mais perto; ela some do chão e o `PlayerAttack` passa a usar alcance, arco e intervalo dela (`EquipWeapon`). Só pega com o jogador no punho. Bastão provisório: 1,5 tile, 90°, 0,25 s. O jogador morto não pega (o `PlayerDeath` desliga o `PlayerPickup`). A arma no chão já pisca; falta o texto "[E] pegar" (precisa do TextMeshPro, que o Ailton instala). Com o respawn recarregando a sala e só a sala 1.1 no MVP, a regra "renasce com a arma que tinha" já é cumprida voltando ao punho.
+- **Prefab do Player (feito em 24/11, PR #10):** `Assets/Prefabs/Player/Player.prefab`, prefab simples (sem Variant). Contém a raiz `Player` (tag `Player`, camada `Default`), Rigidbody2D Dynamic (Gravity Scale 0, Freeze Rotation Z, Interpolate), colisor não trigger de 10×10 px com `PlayerNoFriction`, os scripts de movimento, mira, `PlayerAttack`, `PlayerPickup` e `PlayerDeath`, o desenho vivo e o `DeadVisual` desligado. Não aponta para nada da cena (testado numa cena vazia). Ficam fora: câmera, bastão no chão, `TestDummy` e `TestPlayerKiller`. Os valores provisórios ficam no prefab; a instância na cena só muda posição e rotação. O alvo do Cinemachine é ligado na cena.
 - **Punho sempre disponível.**
 - **Área de acerto do jogador:** 10×10 px dentro do sprite de 16×16.
 
@@ -148,7 +152,7 @@ Desenho original do GDD, só se sobrar tempo: 4 fases (bar → docas → cassino
 - **Jogador morto:** ao receber `GameEvents.PlayerDied`, o inimigo para de detectar e atacar. O corpo do jogador continua na cena com a tag `Player`, então sem isso o inimigo continuaria indo até ele.
 - **Linha de visão:** bloqueada por qualquer parede. Alcance máximo **~6,5 tiles**.
 - **Morto:** larga a arma no chão e o corpo fica na sala.
-  Implementado (`EnemyController`): um golpe mata (`IHittable`), o inimigo para, os colisores desligam (o corpo não bloqueia nem é acertado de novo) e `RaiseEnemyDied` avisa uma vez. Ainda não larga a arma.
+  Implementado (`EnemyController`): um golpe mata (`IHittable`), o inimigo para, os colisores desligam (o corpo não bloqueia nem é acertado de novo) e `RaiseEnemyDied` avisa uma vez. Larga o bastão (prefab `WeaponPickup`) e troca para o corpo com sangue (PR #11).
 
 ### Pós-MVP
 - Pathfinding A\* no alerta (em vez de linha reta).
@@ -310,7 +314,7 @@ Regras das armas de fogo (pós-MVP): um pente só, sem recarga; bala para no pri
 ### Divisão
 | Pessoa | Código | UX/UI e conteúdo |
 |---|---|---|
-| **Ailton** | **Setup do projeto** (projeto Unity, `.gitignore`, tags e camadas, `Contracts.cs`, `AGENTS.md`, modelo de PR) e `ProjectSettings`; prefab do jogador: movimento, mira, punho, bastão, pegar arma, morte | **Dono da cena `Main`** e das salas (7 regras); mira; arma no chão; sangue; textos; playtest |
+| **Ailton** (desde 29/11 também GameManager, telas, menu e build, no lugar do Arthur) | **Setup do projeto** (projeto Unity, `.gitignore`, tags e camadas, `Contracts.cs`, `AGENTS.md`, modelo de PR) e `ProjectSettings`; prefab do jogador: movimento, mira, punho, bastão, pegar arma, morte | **Dono da cena `Main`** e das salas (7 regras); mira; arma no chão; sangue; textos; playtest |
 | **Lipe** | Prefab do inimigo: patrulha, linha de visão, detecção, alerta, esquecimento, ataque, morte | Interrogação; corpo no chão; música e sons; `CREDITS.md` |
 | **Arthur** | Câmera; GameManager (sala limpa, saída bloqueada, checkpoint, respawn, carro); áudio; build Windows | Todas as telas; avisos de fluxo; HUD e pausa |
 
@@ -326,6 +330,7 @@ Regras das armas de fogo (pós-MVP): um pente só, sem recarga; bala para no pri
 2. **`AGENTS.md`**: regras do Claude Code e do Codex. Agentes só mexem na pasta de quem pediu, não editam `.unity`, `.prefab` e `.meta` como texto, e terminam cada tarefa listando os "Passos no editor".
 3. **Donos de pasta, prefab e cena:**
    - `Scripts/Player` (Ailton), `Scripts/Enemy` (Lipe), `Scripts/Game` e `Scripts/UI` (Arthur), `Scripts/Contracts` (os três).
+   - Prefabs do jogador em `Assets/Prefabs/Player/` (Ailton).
    - Cena `Main`: só o Ailton salva. Cenas de teste: `Test_Ailton`, `Test_Lipe`, `Test_Arthur`.
    - `ProjectSettings` (tags, camadas, input, versão): só o Ailton.
    - `Assets/Physics/` (materiais de física, como o `PlayerNoFriction`): Ailton. Proposta a confirmar na reunião e a incluir no `AGENTS.md`.
@@ -348,6 +353,8 @@ Regras das armas de fogo (pós-MVP): um pente só, sem recarga; bala para no pri
 7. O dono salva a cena (Ctrl+S), faz commit e abre o PR pelo site. A descrição do PR é rascunhada pelo agente e conferida pelo dono no chat.
 8. Cuidado de Git: criar a branch a partir da `main` atualizada (`git pull` antes). A próxima tarefa pode sair da branch anterior se ela ainda não tiver merge.
 
+Tarefas só de editor (como o prefab do Player) seguem o mesmo ciclo sem o agente: decisões e critérios no chat, passos no editor, teste em Play Mode, commit e PR com descrição rascunhada no chat.
+
 **Peças falsas para trabalhar em paralelo:** Ailton testa com um quadrado que implementa `IHittable` e some; Lipe testa com um quadrado de tag `Player` arrastado na cena; Arthur testa com teclas de depuração (K chama `RaisePlayerDied`, L chama `RaiseEnemyDied`).
 
 **Fluxo de Git:** branch por tarefa (`ailton/movimento`) → PR com o modelo → revisão cruzada (Ailton revisa Lipe, Lipe revisa Arthur, Arthur revisa Ailton) → **o dono faz o merge e resolve os próprios conflitos** → Ailton monta a `Main`. Merge toda semana, nunca tudo no final. Nada entra depois de 04/12.
@@ -359,7 +366,7 @@ Regras das armas de fogo (pós-MVP): um pente só, sem recarga; bala para no pri
 | Semana | Período | Ailton | Lipe | Arthur |
 |---|---|---|---|---|
 | **U1** | 09–15/11 | ~~Setup do projeto~~ (feito 09/11); ~~movimento com colisão~~ (feito, PR #1); ~~mira no mouse~~ (feito, PR #2) | ~~Inimigo patrulhando~~ (feito, PR #8, 24/11); linha de visão contra parede (branch `lipe/visao`, sem PR) | Câmera e menu (começa após o setup) |
-| **U2** | 16–22/11 | ~~Punho~~ (feito, PR #5, 23/11); ~~morte~~ (feito, PR #6, 23/11); ~~pegar arma e bastão~~ (feito, PR #7, 24/11); prefab do Player, sala 1.1 na `Main`, sangue; mira própria | Interrogação, alerta, esquecimento, ataque, ~~morte~~ (feita, PR #8) e corpo | Saída bloqueada, respawn, carro, tela de morte, aviso e seta → **Marco A em 22/11** |
+| **U2** | 16–22/11 | ~~Punho~~ (feito, PR #5, 23/11); ~~morte~~ (feito, PR #6, 23/11); ~~pegar arma e bastão~~ (feito, PR #7, 24/11); ~~prefab do Player~~ (feito, 24/11, PR #10); sala 1.1 na `Main`, sangue; mira própria | Interrogação, alerta, esquecimento, ataque, ~~morte~~ (feita, PR #8) e corpo | Saída bloqueada, respawn, carro, tela de morte, aviso e seta → **Marco A em 22/11** |
 | **U3** | 23–29/11 | Playtest 1; salas 2.1 e 2.2; textos | Música e sons; `CREDITS.md`; ajustes pós-playtest | HUD, pausa, vinheta, telas de texto, tela de fim → **congelamento em 29/11** |
 | **U4** | 30/11–06/12 | Ensaio da apresentação | Correção de erros | Build Windows testado em outro computador → **versão final 04/12**; 05–06 ensaio → **apresentação 07/12** |
 
@@ -410,24 +417,24 @@ Se a primeira falhar, corrigir a interrogação (tamanho, contraste, velocidade)
 
 ## 19. Pendências
 
-**Próximas tarefas do Ailton, uma por sessão, nesta ordem:**
-1. ~~Ataque com punho~~ (feito, PR #5)
-2. ~~Morte do jogador~~ (feito, PR #6)
-3. ~~Arma no chão e pegar com E (bastão)~~ (feita, PR #7)
-4. **Prefab do Player** (próxima)
-5. Sala 1.1 na `Main`
-6. Sangue
+**Próximas tarefas do Ailton:**
+1. **Cutscene de abertura** (decidida em 29/11, no lugar de uma sala nova com pistola, por ser mais rápida e não mexer no jogo). Plano:
+   - Cena nova `Intro` entre `Menu` e `Main`: o `MenuAnimator` passa a carregar `Intro` (campo `gameSceneName`), e a `Intro` carrega a `Main` no fim. Enter ou Esc pula.
+   - Sequência: rua chuvosa à noite (reaproveitar `menu_scenery`/`end_scenery` e `menu_rain`); o carro de lado (`menu_car`) parado no sinal com silhuetas da esposa e da filha no banco de trás; um sedã dos bandidos entra pela esquerda e para ao lado; clarões brancos dos tiros (sem sangue nem detalhe); tela preta; texto de abertura da seção 14 aparecendo (pode ser frase por frase); carrega a `Main`.
+   - Arte nova: silhuetas no banco de trás (versão do `menu_car` com a família), sedã dos bandidos, clarão. Script `Scripts/UI/IntroCutscene.cs` e ferramenta de editor para montar a cena.
+   - Muda a decisão da seção 14 ("sem cenas"): combinar com a equipe e com o Fernando.
+2. Levar a `ailton/sala-1-1` para a `main` (PR + merge) e gerar o build final (pasta `Builds` inteira em `.zip`).
+
+**Cortado do MVP em 29/11:** mira própria, "[E] pegar", seta na borda. (O sangue entrou como poça nos corpos.)
+
+**Ideias para depois:** sala nova com mais inimigos e pistola (exige fluxo entre salas, checkpoint e projéteis; está na lista de não implementar do `AGENTS.md`).
+
+**Como as artes foram feitas:** pixel art desenhada em Python (Pillow) a 384 × 216 e ampliada 5× para a interface (1920 × 1080); fonte de pixel 5 × 7 com acentos; paleta preto, cinzas `#181818`/`#3A3A3A`/`#6E6E6E`/`#C8C8C8`, branco e vermelho `#C8102E` só em sangue e interrogação.
 
 **Pauta aberta da equipe:**
-- Formalizar que a fase 2 saiu (gatilho de 15/11 e Marco A não cumpridos).
-- Câmera do Arthur: corrigir a cena (Game Camera, Z do alvo), testar e marcar o PR #4 como pronto para revisão; depois, trava na borda da sala.
-- Inimigo do Lipe: patrulha e morte já estão na main (PR #8). A visão, a detecção e o esquecimento estão na branch `lipe/visao` (sem PR); depois vêm interrogação, alerta, ataque e largar a arma. A morte do jogador (tarefa 2 do Ailton) já está na main, então o inimigo precisa parar de agir ao receber `PlayerDied` quando a visão entrar.
-- Corpo Kinematic do inimigo não colide com parede: no alerta, o inimigo precisa checar a parede antes de cada passo para parar nela.
-- Prefab `Enemy` (dono: Lipe): peça pronta para a sala 1.1 (5 inimigos); só os Patrol Points são ligados em cada cópia na `Main`.
-- Combinar com o Lipe que o inimigo escuta `PlayerDied` e para de agir, e com o Arthur que o respawn recarrega a sala (o `PlayerDeath` não revive).
-- Pasta `Assets/Physics` com o Ailton como dono (entra no `AGENTS.md`).
-- Rigidbody do inimigo: proposta Kinematic, para jogador e inimigo não se empurrarem.
-- O colisor do inimigo precisa ser não trigger e fora da camada `Walls` (o ataque do jogador ignora triggers).
+- Avisar a equipe que o Ailton assumiu as tarefas do Arthur e que as pastas `Scripts/Game` e `Scripts/UI` têm código novo dele.
+- Cutscene de abertura muda a regra "sem cenas" da seção 14: combinar com a equipe e o Fernando.
+- Pasta `Assets/Physics` e `Assets/Editor` com o Ailton como dono (entra no `AGENTS.md`).
 
 - Nota do GDD (aguardando).
 - Avisar o professor da troca de engine.
