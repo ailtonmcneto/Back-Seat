@@ -152,6 +152,12 @@ public class PlayerAttack : MonoBehaviour
             hittable.ReceiveHit(playerCenter);
             alreadyHit.Add(hittable);
         }
+
+        // Som: pancada se acertou alguém, só o vento do golpe se errou (punho ou bastão)
+        if (GameAudio.Instance != null)
+        {
+            GameAudio.Instance.PlayAttack(HasWeapon, alreadyHit.Count > 0);
+        }
     }
 
     // Desenho de ajuda na janela Scene, só quando o jogador está selecionado.

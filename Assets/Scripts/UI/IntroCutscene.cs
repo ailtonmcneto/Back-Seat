@@ -50,6 +50,18 @@ public class IntroCutscene : MonoBehaviour
     [SerializeField] private float blockFade = 0.8f;
     [SerializeField] private float blockGap = 0.9f;
 
+    [Header("Som")]
+    [SerializeField] private AudioSource music;                              // trilha (troca no meio)
+    [SerializeField] private AudioSource rainSource;                         // chuva em loop
+    [SerializeField] private AudioSource sfx;                                // efeitos
+    [SerializeField] private AudioClip tensionMusic;                         // antes dos tiros
+    [SerializeField] private AudioClip textMusic;                            // piano do texto
+    [SerializeField] private AudioClip carArriveClip;
+    [SerializeField] private AudioClip sedanArriveClip;
+    [SerializeField] private AudioClip gunshotClip;
+    [SerializeField] private float gunshotVolume = 0.6f;
+    [SerializeField] private AudioClip carLeaveClip;
+
     [Header("Transição")]
     [SerializeField] private Image fade;                                     // preto por cima de tudo
     [SerializeField] private float fadeDuration = 1f;
@@ -85,6 +97,7 @@ public class IntroCutscene : MonoBehaviour
         if (prompt != null) prompt.alpha = 0f;
         if (skipHint != null) skipHint.alpha = 1f;
 
+        PlayMusic(tensionMusic);
         StartCoroutine(Play());
     }
 
@@ -117,14 +130,17 @@ public class IntroCutscene : MonoBehaviour
     {
         // 1. A tela clareia enquanto o carro da família chega e para no sinal
         StartCoroutine(FadeImage(fade, 1f, 0f, fadeDuration));
+        PlaySfx(carArriveClip, 1f);
         yield return Drive(familyCar, familyStartX, familyStopX, familyDriveTime);
         yield return new WaitForSeconds(1f);
 
         // 2. O sedã chega e para ao lado
+        PlaySfx(sedanArriveClip, 1f);
         yield return Drive(sedan, sedanStartX, sedanStopX, sedanDriveTime);
         yield return new WaitForSeconds(0.6f);
 
         // 3. Tiros: clarões alternando nas janelas, tela pisca e treme
+        if (music != null) music.Stop();   // silêncio: só a chuva e os tiros
         Vector2 stageStart = stage != null ? stage.anchoredPosition : Vector2.zero;
         float time = 0f;
         int last = -1;
@@ -136,6 +152,7 @@ public class IntroCutscene : MonoBehaviour
 
             SetFlashes(index);
             SetAlpha(whiteFlash, 0.35f);
+            PlaySfx(gunshotClip, gunshotVolume);
             if (stage != null) stage.anchoredPosition = stageStart + Random.insideUnitCircle * shakeAmount;
             yield return new WaitForSeconds(shotInterval * 0.5f);
 
@@ -149,6 +166,7 @@ public class IntroCutscene : MonoBehaviour
         // 4. O banco de trás fica vazio e o sedã vai embora
         if (familyCarImage != null && emptySeatSprite != null) familyCarImage.sprite = emptySeatSprite;
         yield return new WaitForSeconds(0.5f);
+        PlaySfx(carLeaveClip, 1f);
         float speed = 0f;
         while (sedan != null && sedan.anchoredPosition.x < exitX)
         {
@@ -163,6 +181,7 @@ public class IntroCutscene : MonoBehaviour
         if (stage != null) stage.gameObject.SetActive(false);
         if (textPanel != null) textPanel.SetActive(true);
         SetAlpha(fade, 0f);
+        PlayMusic(textMusic);
         yield return new WaitForSeconds(0.5f);
 
         // 6. Blocos de texto aparecem um de cada vez
@@ -204,7 +223,9 @@ public class IntroCutscene : MonoBehaviour
     {
         leaving = true;
         float current = fade != null ? fade.color.a : 1f;
-        yield return FadeImage(fade, current, 1f, waitingEnter ? 0.6f : 0.4f);
+        float duration = waitingEnter ? 0.6f : 0.4f;
+        StartCoroutine(FadeAudio(duration));
+        yield return FadeImage(fade, current, 1f, duration);
         SceneManager.LoadScene(nextSceneName);
     }
 
@@ -257,6 +278,38 @@ public class IntroCutscene : MonoBehaviour
             yield return null;
         }
         if (group != null) group.alpha = 0f;
+    }
+
+    private void PlayMusic(AudioClip clip)
+    {
+        if (music == null || clip == null) return;
+        music.clip = clip;
+        music.loop = true;
+        music.Play();
+    }
+
+    private void PlaySfx(AudioClip clip, float volume)
+    {
+        if (sfx != null && clip != null) sfx.PlayOneShot(clip, volume);
+    }
+
+    // Abaixa música, chuva e efeitos juntos com o escurecer da saída
+    private IEnumerator FadeAudio(float duration)
+    {
+        AudioSource[] sources = { music, rainSource, sfx };
+        float[] start = new float[sources.Length];
+        for (int i = 0; i < sources.Length; i++) start[i] = sources[i] != null ? sources[i].volume : 0f;
+        float time = 0f;
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            float k = 1f - Mathf.Clamp01(time / duration);
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (sources[i] != null) sources[i].volume = start[i] * k;
+            }
+            yield return null;
+        }
     }
 
     // Liga só o clarão de número "index" (-1 desliga todos)

@@ -9,10 +9,16 @@ public class PlayerMovement : MonoBehaviour
     // Velocidade em unidades por segundo (1 unidade = 1 tile, GDD: ~6 tiles/s)
     [SerializeField] private float moveSpeed = 6f;
 
+    // Segundos entre um som de passo e outro enquanto anda
+    [SerializeField] private float stepInterval = 0.28f;
+
     private Rigidbody2D rb;
 
     // Direção pedida pelo jogador neste frame (já normalizada)
     private Vector2 moveInput;
+
+    // Tempo que falta para o próximo som de passo
+    private float stepTimer;
 
     private void Awake()
     {
@@ -42,6 +48,24 @@ public class PlayerMovement : MonoBehaviour
 
         // Normaliza para a diagonal não ficar mais rápida que as retas
         moveInput = new Vector2(x, y).normalized;
+
+        // Som de passo: o primeiro sai assim que começa a andar, depois um a cada stepInterval
+        if (moveInput == Vector2.zero)
+        {
+            stepTimer = 0f;
+        }
+        else
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0f)
+            {
+                stepTimer = stepInterval;
+                if (GameAudio.Instance != null)
+                {
+                    GameAudio.Instance.PlayFootstep();
+                }
+            }
+        }
     }
 
     private void FixedUpdate()

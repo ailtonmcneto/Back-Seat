@@ -43,7 +43,7 @@ public static class IntroBuilder
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
         // Câmera só para limpar a tela de preto (a interface é desenhada por cima)
-        GameObject camGo = new GameObject("Main Camera", typeof(Camera));
+        GameObject camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));   // AudioListener = o "ouvido" da cena
         Camera cam = camGo.GetComponent<Camera>();
         cam.orthographic = true;
         cam.clearFlags = CameraClearFlags.SolidColor;
@@ -161,6 +161,7 @@ public static class IntroBuilder
         so.FindProperty("fade").objectReferenceValue = fade;
         so.FindProperty("nextSceneName").stringValue = "Main";
         so.ApplyModifiedPropertiesWithoutUndo();
+        SoundBuilder.WireIntro(intro);   // música, chuva e efeitos
 
         EditorSceneManager.SaveScene(scene, ScenePath);
         AddToBuild();

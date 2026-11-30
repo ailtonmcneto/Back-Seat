@@ -17,6 +17,10 @@ public class MenuAnimator : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.8f;           // segundos para escurecer
     [SerializeField] private string gameSceneName = "Main";       // cena do jogo
     [SerializeField] private GameObject controlsPanel;            // painel de comandos (começa escondido)
+    [SerializeField] private AudioSource musicSource;             // música do menu (toca sozinha, em loop)
+    [SerializeField] private AudioSource sfxSource;               // efeitos
+    [SerializeField] private AudioClip carClip;                   // partida do carro ao clicar em Jogar
+    [SerializeField] private float carStartDelay = 0.6f;          // o carro espera a partida antes de andar
 
     private bool starting;    // já clicou em Jogar (evita clicar duas vezes)
 
@@ -75,6 +79,13 @@ public class MenuAnimator : MonoBehaviour
             buttons.SetActive(false);
         }
 
+        // Partida do carro
+        if (sfxSource != null && carClip != null)
+        {
+            sfxSource.PlayOneShot(carClip);
+            yield return new WaitForSeconds(carStartDelay);
+        }
+
         // Carro acelera para a direita
         float speed = 0f;
         while (car != null && car.anchoredPosition.x < carExitX)
@@ -86,10 +97,13 @@ public class MenuAnimator : MonoBehaviour
 
         // Tela escurece aos poucos
         float time = 0f;
+        float startVolume = musicSource != null ? musicSource.volume : 0f;
         while (fade != null && time < fadeDuration)
         {
             time += Time.deltaTime;
-            fade.color = new Color(0f, 0f, 0f, Mathf.Clamp01(time / fadeDuration));
+            float t = Mathf.Clamp01(time / fadeDuration);
+            fade.color = new Color(0f, 0f, 0f, t);
+            if (musicSource != null) musicSource.volume = startVolume * (1f - t);   // a música abaixa junto
             yield return null;
         }
 
